@@ -127,10 +127,13 @@ function App() {
                 </span>
               </h1>
               <p className="hero-description text-body text-muted intro-enter intro-description">
-                От идеи до реализации — с вниманием к дизайну, удобству использования и качеству каждой детали.
+                От идеи и проектирования до разработки и публикации. Создаю удобные интерфейсы, реализую бизнес-логику и уделяю внимание каждой детали.
               </p>
               <div className="hero-actions intro-enter intro-action">
-                <a className="button button-primary" href="#projects">
+                <a className="button button-primary" href="#contacts">
+                  Обсудим ваш проект <Arrow />
+                </a>
+                <a className="button button-secondary" href="#projects">
                   Смотреть проекты <Arrow />
                 </a>
                 <a className="button button-secondary" href="https://github.com/tkachenko-petr" target="_blank" rel="noopener noreferrer">

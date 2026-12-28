@@ -19,15 +19,29 @@ export function SiteNavigation() {
     const targets = sections
       .map(({ id }) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null)
+    // A direct fragment navigation can run before React mounts the sections.
+    // Leave restored scroll positions and history traversal to the browser.
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    if (navigation?.type === 'navigate' && window.scrollY === 0) {
+      targets.find(target => '#' + target.id === window.location.hash)?.scrollIntoView({ behavior: 'instant' })
+    }
+
     const last = targets.at(-1)
     let frame = 0
 
     function updateActiveSection() {
       frame = 0
-      const marker = (header?.getBoundingClientRect().bottom ?? 0) + 24
+      // Reflow can move an anchor without changing scrollY or the URL.
+      const top = header?.getBoundingClientRect().bottom ?? 0
+      let mostVisible = 0
       let current = sections[0].id
       for (const target of targets) {
-        if (target.getBoundingClientRect().top <= marker) current = target.id
+        const rect = target.getBoundingClientRect()
+        const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, top)
+        if (visible > mostVisible) {
+          mostVisible = visible
+          current = target.id
+        }
       }
 
       // Keep the last navigation target active at the document end, including the footer.
@@ -42,11 +56,15 @@ export function SiteNavigation() {
       if (!frame) frame = window.requestAnimationFrame(updateActiveSection)
     }
 
+    const observer = new ResizeObserver(scheduleUpdate)
+    if (header) observer.observe(header)
+    targets.forEach(target => observer.observe(target))
     scheduleUpdate()
     window.addEventListener('scroll', scheduleUpdate, { passive: true })
     window.addEventListener('resize', scheduleUpdate)
     window.addEventListener('hashchange', scheduleUpdate)
     return () => {
+      observer.disconnect()
       window.cancelAnimationFrame(frame)
       window.removeEventListener('scroll', scheduleUpdate)
       window.removeEventListener('resize', scheduleUpdate)
