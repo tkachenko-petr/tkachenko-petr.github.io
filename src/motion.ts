@@ -65,7 +65,12 @@ export function setupPageMotion(root: HTMLElement) {
     }
 
     try {
-      const pending = cards.filter((card) => !card.dataset.revealed)
+      // Never hide cards already visible when a delayed client bundle arrives.
+      const pending = cards.filter(card => {
+        if (card.dataset.revealed) return false
+        const rect = card.getBoundingClientRect()
+        return rect.bottom <= 0 || rect.top >= window.innerHeight
+      })
       const awaitingInitialEntry = new Set(pending)
 
       observer = new IntersectionObserver((entries) => {

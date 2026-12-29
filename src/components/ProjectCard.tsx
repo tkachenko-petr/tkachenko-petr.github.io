@@ -36,15 +36,16 @@ export function ProjectCard({ project }: { project: Project }) {
   )
 }
 
-const compact = window.matchMedia('(width < 960px)')
+const compact = typeof window !== 'undefined' && window.matchMedia('(width < 960px)')
 function subscribe(callback: () => void) {
+  if (!compact) return () => {}
   compact.addEventListener('change', callback)
   return () => compact.removeEventListener('change', callback)
 }
 
 // Keep keyboard order aligned with the two different button layouts.
 export function ProjectActions({ project, showCase = true }: { project: Project; showCase?: boolean }) {
-  const mobile = useSyncExternalStore(subscribe, () => compact.matches)
+  const mobile = useSyncExternalStore(subscribe, () => compact && compact.matches, () => false)
   const details = showCase && project.caseUrl && (
     <a key="case" className="button project-case" href={project.caseUrl}>
       Подробнее о проекте <ProjectArrow internal />

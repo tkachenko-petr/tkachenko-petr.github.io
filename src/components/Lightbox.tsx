@@ -1,3 +1,4 @@
+import { useHydrated } from '../useHydrated'
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import type { Project } from '../data/projects'
 import './Lightbox.css'
@@ -7,11 +8,12 @@ type Gallery = { images: readonly Shot[]; index: number }
 const Viewer = createContext<(gallery: Gallery) => void>(() => {})
 
 export function ImagePreview({ images, index = 0, eager = false }: { images: readonly Shot[]; index?: number; eager?: boolean }) {
+  const enabled = useHydrated()
   const open = useContext(Viewer)
   const image = images[index]
   return (
     <figure className="project-preview">
-      <button className="project-image" type="button" aria-label={`Увеличить: ${image.alt}`} aria-haspopup="dialog"
+      <button disabled={!enabled} className="project-image" type="button" aria-label={`Увеличить: ${image.alt}`} aria-haspopup="dialog"
         onClick={event => {
           event.currentTarget.focus({ preventScroll: true })
           open({ images, index })

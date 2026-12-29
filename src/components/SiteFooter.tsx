@@ -1,6 +1,6 @@
 import { BrandMark } from './BrandMark'
 
-const currentYear = new Date().getFullYear()
+const currentYear = import.meta.env.VITE_BUILD_YEAR ?? new Date().getFullYear()
 
 export function SiteFooter() {
   return (
