@@ -45,7 +45,7 @@
 .case section:not(.glass-card) { border-top: 1px solid var(--line); padding-block: clamp(2.75rem,5vw,4.5rem); }
 .case-design { grid-template-columns: 1.45fr 1fr; }
 .case-design h3 { margin-top: 2rem; }
-.case-phone { justify-self: center; max-width: 230px; }
+.case-phone { justify-self: center; width: min(100%, 230px); }
 .case-phone .project-image { padding: 6px; border-radius: 24px; border-color: var(--line-strong); box-shadow: var(--card-shadow); }
 .case-phone img { border-radius: 18px; }
 .calculation { margin-block: 1.5rem; padding: 1.25rem; }
