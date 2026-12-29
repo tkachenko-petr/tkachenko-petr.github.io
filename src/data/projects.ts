@@ -1,4 +1,4 @@
-import cleaningScreenshot from '../assets/cleaning-service.png'
+import cleaningScreenshot from '../assets/cleaning-service.webp'
 import expenseScreenshot from '../assets/moi-raskhody-demo.jpg'
 
 export type Project = {
