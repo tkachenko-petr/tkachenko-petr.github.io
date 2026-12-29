@@ -8,13 +8,14 @@ const sections = [
   { id: 'contacts', label: 'Контакты' },
 ]
 
-export function SiteNavigation() {
-  const [activeId, setActiveId] = useState(sections[0].id)
+export function SiteNavigation({ isCase }: { isCase: boolean }) {
+  const [activeId, setActiveId] = useState(isCase ? 'projects' : sections[0].id)
   const [isOpen, setIsOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const navRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
+    if (isCase) return
     const header = navRef.current?.closest('header')
     const targets = sections
       .map(({ id }) => document.getElementById(id))
@@ -70,7 +71,7 @@ export function SiteNavigation() {
       window.removeEventListener('resize', scheduleUpdate)
       window.removeEventListener('hashchange', scheduleUpdate)
     }
-  }, [])
+  }, [isCase])
 
   return (
     <div
@@ -100,7 +101,7 @@ export function SiteNavigation() {
       </button>
       <nav ref={navRef} id="site-navigation" className="nav-panel" aria-label="Основная навигация" data-open={isOpen}>
         {sections.map(({ id, label }) => (
-          <a key={id} href={`#${id}`} aria-current={activeId === id ? 'location' : undefined} onClick={() => setIsOpen(false)}>
+          <a key={id} href={`${isCase ? '/' : ''}#${id}`} aria-current={activeId === id ? 'location' : undefined} onClick={() => setIsOpen(false)}>
             {label}
           </a>
         ))}

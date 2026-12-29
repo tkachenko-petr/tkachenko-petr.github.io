@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from 'react'
+import { ImagePreview } from './Lightbox'
 import type { Project } from '../data/projects'
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -7,29 +9,8 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project-card" aria-labelledby={titleId} data-scroll-reveal>
       <div className="project-media">
-        <figure className="project-preview">
-          <div className="project-image">
-            <img
-              src={screenshot.src}
-              alt={screenshot.alt}
-              width={screenshot.width}
-              height={screenshot.height}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <figcaption className="text-muted">{screenshot.caption}</figcaption>
-        </figure>
-        <div className="project-actions">
-          <a className="button button-primary" href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-            Открыть демо <ProjectArrow />
-          </a>
-          {project.repositoryUrl && (
-            <a className="button button-secondary" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
-              {project.repositoryLabel ?? 'Исходный код'} <ProjectArrow />
-            </a>
-          )}
-        </div>
+        <ImagePreview images={[screenshot]} />
+        <ProjectActions project={project} />
         {project.note && <p className="project-note text-muted">{project.note}</p>}
       </div>
       <div className="project-content">
@@ -40,23 +21,48 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
           <h3 id={titleId}>{project.title}</h3>
           <p className="text-body text-muted">{project.description}</p>
-          <div className="project-details">
-            <h4>Возможности</h4>
-            <ul className="project-features text-muted" role="list">
-              {project.features.map(feature => <li key={feature}>{feature}</li>)}
-            </ul>
-            <ul className="project-stack" role="list" aria-label="Технологии">
-              {project.technologies.map(technology => <li key={technology}>{technology}</li>)}
-            </ul>
-          </div>
         </div>
-        {project.caseUrl && (
-          <a className="project-case" href={project.caseUrl}>
-            Подробнее о проекте <ProjectArrow internal />
-          </a>
-        )}
+        <div className="project-details">
+          <h4>Возможности</h4>
+          <ul className="project-features text-muted" role="list">
+            {project.features.map(feature => <li key={feature}>{feature}</li>)}
+          </ul>
+          <ul className="project-stack" role="list" aria-label="Технологии">
+            {project.technologies.map(technology => <li key={technology}>{technology}</li>)}
+          </ul>
+        </div>
       </div>
     </article>
+  )
+}
+
+const compact = window.matchMedia('(width < 960px)')
+function subscribe(callback: () => void) {
+  compact.addEventListener('change', callback)
+  return () => compact.removeEventListener('change', callback)
+}
+
+// Keep keyboard order aligned with the two different button layouts.
+export function ProjectActions({ project, showCase = true }: { project: Project; showCase?: boolean }) {
+  const mobile = useSyncExternalStore(subscribe, () => compact.matches)
+  const details = showCase && project.caseUrl && (
+    <a key="case" className="button project-case" href={project.caseUrl}>
+      Подробнее о проекте <ProjectArrow internal />
+    </a>
+  )
+  return (
+    <div className="project-actions">
+      <a className="button button-primary" href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+        Открыть демо <ProjectArrow />
+      </a>
+      {mobile && details}
+      {project.repositoryUrl && (
+        <a className="button button-secondary" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
+          {project.repositoryLabel ?? 'Исходный код'} <ProjectArrow />
+        </a>
+      )}
+      {!mobile && details}
+    </div>
   )
 }
 

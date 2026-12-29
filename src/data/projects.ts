@@ -23,34 +23,37 @@ export type Project = {
   }
 }
 
-export const projects: readonly Project[] = [
-  {
-    id: 'cleaning-service',
-    title: 'Чисто и Ясно',
-    kind: 'Сайт услуг · Fullstack',
-    status: 'Учебный проект по сценарию коммерческого заказа',
-    description: 'Адаптивный сайт клининговой компании с интерактивным калькулятором стоимости, формой заявки и закрытой CRM. Проект прошёл полный цикл разработки от брифа до развёртывания на сервере.',
-    features: [
-      'Интерактивный калькулятор стоимости',
-      'Три сценария оформления заявки',
-      'Галерея «До и после»',
-      'Серверное API и база данных',
-      'Закрытая CRM для управления заявками',
-      'Адаптивный интерфейс',
-    ],
-    technologies: ['React', 'TypeScript', 'Vite', 'Fastify', 'PostgreSQL', 'Docker'],
-    demoUrl: 'https://tkachenko-petr.github.io/cleaning-service-demo/',
-    repositoryUrl: 'https://github.com/tkachenko-petr/cleaning-service-demo',
-    repositoryLabel: 'Исходный код демоверсии',
-    note: 'Демоверсия работает в учебном режиме. Серверная часть и CRM представлены в описании проекта.',
-    screenshot: {
-      src: cleaningScreenshot,
-      alt: 'Главная страница сайта клининговой компании «Чисто и Ясно»',
-      caption: 'Главная страница сайта клининговой компании',
-      width: 1440,
-      height: 600,
-    },
+export const cleaningProject = {
+  id: 'cleaning-service',
+  caseUrl: '/projects/cleaning-service/',
+  title: 'Чисто и Ясно',
+  kind: 'Сайт услуг · Fullstack',
+  status: 'Учебный проект по сценарию коммерческого заказа',
+  description: 'Адаптивный сайт клининговой компании с интерактивным калькулятором стоимости, формой заявки и закрытой CRM. Проект прошёл полный цикл разработки от брифа до развёртывания на сервере.',
+  features: [
+    'Интерактивный калькулятор стоимости',
+    'Три сценария оформления заявки',
+    'Галерея «До и после»',
+    'Серверное API и база данных',
+    'Закрытая CRM для управления заявками',
+    'Адаптивный интерфейс',
+  ],
+  technologies: ['React', 'TypeScript', 'Vite', 'Fastify', 'PostgreSQL', 'Docker'],
+  demoUrl: 'https://tkachenko-petr.github.io/cleaning-service-demo/',
+  repositoryUrl: 'https://github.com/tkachenko-petr/cleaning-service-demo',
+  repositoryLabel: 'Исходный код демоверсии',
+  note: 'Демоверсия работает в учебном режиме. Серверная часть и CRM представлены в описании проекта.',
+  screenshot: {
+    src: cleaningScreenshot,
+    alt: 'Главная страница сайта клининговой компании «Чисто и Ясно»',
+    caption: 'Главная страница сайта клининговой компании',
+    width: 1440,
+    height: 600,
   },
+} satisfies Project
+
+export const projects: readonly Project[] = [
+  cleaningProject,
   {
     id: 'moi-raskhody',
     title: 'Мои расходы',

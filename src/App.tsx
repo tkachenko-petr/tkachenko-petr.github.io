@@ -1,15 +1,9 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { SiteLayout } from './components/SiteLayout'
 import { AboutSection } from './components/AboutSection'
-import { BrandMark } from './components/BrandMark'
 import { ContactSection } from './components/ContactSection'
 import { ProjectCard } from './components/ProjectCard'
-import { SiteFooter } from './components/SiteFooter'
-import { SiteNavigation } from './components/SiteNavigation'
 import { SkillsSection } from './components/SkillsSection'
 import { projects } from './data/projects'
-import { setupPageMotion } from './motion'
-import { applyTheme, getInitialTheme } from './theme'
-import './App.css'
 
 function Arrow() {
   return (
@@ -65,101 +59,47 @@ function HeroArtwork() {
   )
 }
 
-function App() {
-  const pageRef = useRef<HTMLDivElement>(null)
-  const [theme, setTheme] = useState(getInitialTheme)
-  const themeAction = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'
-
-  // Prepare hidden card states before the first paint, without hiding the page.
-  useLayoutEffect(() => {
-    if (pageRef.current) return setupPageMotion(pageRef.current)
-  }, [])
-
-  function toggleTheme() {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark'
-    applyTheme(nextTheme)
-    setTheme(nextTheme)
-  }
-
+export default function App() {
   return (
-    <div className="design-page" ref={pageRef}>
-      <a className="skip-link" href="#main">Перейти к содержимому</a>
-      <div className="page-shell">
-        <header className="site-header">
-          <a href="#main" className="identity intro-enter intro-brand" aria-label="Ткаченко Пётр — к началу страницы">
-            <BrandMark />
-            <span className="identity-copy">
-              <span className="identity-name">Ткаченко Пётр</span>
-              <span className="identity-role">Веб-разработчик</span>
+    <SiteLayout>
+      <section id="home" className="portfolio-hero" aria-labelledby="page-title" tabIndex={-1}>
+        <div className="hero-copy">
+          <h1 id="page-title">
+            <span className="hero-title-part intro-enter intro-title">Создаю современные</span>{' '}
+            <span className="hero-title-part intro-enter intro-title-accent">
+              <span className="hero-title-pair">сайты и</span>{' '}
+              <span className="hero-title-word hero-title-accent">веб-приложения</span>
             </span>
-          </a>
-          <SiteNavigation />
-          <div className="header-actions">
-            <button
-              type="button"
-              className="theme-toggle"
-              aria-label={themeAction}
-              title={themeAction}
-              onClick={toggleTheme}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                {theme === 'dark' ? (
-                  <>
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-                  </>
-                ) : (
-                  <path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5a8.6 8.6 0 1 0 9.6 9.6Z" />
-                )}
-              </svg>
-            </button>
+          </h1>
+          <p className="hero-description text-body text-muted intro-enter intro-description">
+            От идеи и проектирования до разработки и публикации. Создаю удобные интерфейсы, реализую бизнес-логику и уделяю внимание каждой детали.
+          </p>
+          <div className="hero-actions intro-enter intro-action">
+            <a className="button button-primary" href="#contacts">
+              Обсудим ваш проект <Arrow />
+            </a>
+            <a className="button button-secondary" href="#projects">
+              Смотреть проекты <Arrow />
+            </a>
+            <a className="button button-secondary" href="https://github.com/tkachenko-petr" target="_blank" rel="noopener noreferrer">
+              GitHub <Arrow />
+            </a>
           </div>
+        </div>
+        <HeroArtwork />
+      </section>
+      <section id="projects" className="projects-section" aria-labelledby="projects-title" tabIndex={-1}>
+        <header className="projects-heading" data-scroll-reveal>
+          <h2 id="projects-title">Избранные проекты</h2>
+          <p className="text-body text-muted">Реальные примеры разработки и решения практических задач</p>
         </header>
-
-        <main id="main" tabIndex={-1}>
-          <section id="home" className="portfolio-hero" aria-labelledby="page-title" tabIndex={-1}>
-            <div className="hero-copy">
-              <h1 id="page-title">
-                <span className="hero-title-part intro-enter intro-title">Создаю современные</span>{' '}
-                <span className="hero-title-part intro-enter intro-title-accent">
-                  <span className="hero-title-pair">сайты и</span>{' '}
-                  <span className="hero-title-word hero-title-accent">веб-приложения</span>
-                </span>
-              </h1>
-              <p className="hero-description text-body text-muted intro-enter intro-description">
-                От идеи и проектирования до разработки и публикации. Создаю удобные интерфейсы, реализую бизнес-логику и уделяю внимание каждой детали.
-              </p>
-              <div className="hero-actions intro-enter intro-action">
-                <a className="button button-primary" href="#contacts">
-                  Обсудим ваш проект <Arrow />
-                </a>
-                <a className="button button-secondary" href="#projects">
-                  Смотреть проекты <Arrow />
-                </a>
-                <a className="button button-secondary" href="https://github.com/tkachenko-petr" target="_blank" rel="noopener noreferrer">
-                  GitHub <Arrow />
-                </a>
-              </div>
-            </div>
-            <HeroArtwork />
-          </section>
-          <section id="projects" className="projects-section" aria-labelledby="projects-title" tabIndex={-1}>
-            <header className="projects-heading" data-scroll-reveal>
-              <h2 id="projects-title">Избранные проекты</h2>
-              <p className="text-body text-muted">Реальные примеры разработки и решения практических задач</p>
-            </header>
-            <div className="projects-list">
-              {projects.map(project => <ProjectCard key={project.id} project={project} />)}
-            </div>
-          </section>
-          <AboutSection />
-          <SkillsSection />
-          <ContactSection />
-        </main>
-        <SiteFooter />
-      </div>
-    </div>
+        <div className="projects-list">
+          {projects.map(project => <ProjectCard key={project.id} project={project} />)}
+        </div>
+      </section>
+      <AboutSection />
+      <SkillsSection />
+      <ContactSection />
+    </SiteLayout>
   )
 }
-
-export default App
