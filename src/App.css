@@ -1,4 +1,5 @@
 .design-page {
+  container: page / inline-size;
   min-height: 100svh;
   --hero-glow-strength: 16%;
   --hero-grid-line: rgb(147 157 246 / 34%);
@@ -17,12 +18,12 @@
   --hero-grid-node: 68%;
   --hero-grid-halo: 20%;
 }
-.page-shell { width: min(100% - 6rem, 1160px); margin-inline: auto; }
+.page-shell { container: shell / inline-size; overflow-wrap: anywhere; width: min(100% - 6rem, 1160px); margin-inline: auto; }
 html {
   --header-padding-block: 2rem;
   --header-logo-size: 64px;
   --header-anchor-gap: 11px;
-  scroll-padding-top: calc(var(--header-logo-size) + 2 * var(--header-padding-block) + 1px + var(--header-anchor-gap));
+  scroll-padding-top: calc(var(--header-height, var(--header-logo-size) + 2 * var(--header-padding-block) + 1px) + var(--header-anchor-gap));
 }
 .site-header {
   --header-opacity: 95%;
@@ -238,14 +239,19 @@ html {
 }
 .hero-title-part { display: block; text-wrap: balance; }
 .hero-title-accent { color: var(--violet); }
-.hero-title-pair, .hero-title-word { white-space: nowrap; }
+.hero-title-pair { white-space: nowrap; }
+.hero-title-word { display: inline-block; max-width: 100%; vertical-align: top; }
 @media (min-width: 1024px) {
   .hero-title-word { display: block; }
 }
 .hero-description { max-width: 51ch; text-wrap: pretty; margin-top: 1.5rem; }
-.hero-copy { container-type: inline-size; }
-.hero-actions .button { white-space: nowrap; }
-.hero-actions { display: flex; gap: 0.75rem; margin-top: 2rem; }
+.hero-copy { max-width: 42rem; container-type: inline-size; }
+.hero-actions .button-primary { font-size: .9375rem; line-height: 1.4; }
+.hero-actions svg { flex: none; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+@container (33rem <= width < 34rem) {
+  .hero-actions { gap: .5rem; }
+}
 @container (width < 33rem) {
   .hero-actions { display: grid; grid-template-columns: 1fr auto; }
   .hero-actions .button:first-child { grid-column: 1 / -1; }
@@ -253,7 +259,7 @@ html {
 @container (width < 20rem) {
   .hero-actions { grid-template-columns: 1fr; }
 }
-.hero-art { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.hero-art { width: min(100%, 34rem); position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .hero-art-main {
   position: relative;
   isolation: isolate;
@@ -292,7 +298,7 @@ html {
   font-weight: 650;
   letter-spacing: 0.075em;
 }
-.hero-art-label { display: flex; justify-content: space-between; gap: 0.375rem; }
+.hero-art-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.375rem; }
 .hero-art-caption { border-top: 1px solid var(--line); padding-top: 0.75rem; }
 .hero-art-tile { display: flex; align-items: center; gap: 0.75rem; padding: clamp(0.75rem, 1.5vw, 1.125rem); }
 .hero-art-tile svg { flex: none; color: var(--violet); }
@@ -500,7 +506,7 @@ html {
   align-items: center;
   justify-content: center;
   gap: 0.375rem;
-  min-width: 7.5rem;
+  min-width: min(100%, 7.5rem);
   min-height: 44px;
   padding: 0.375rem 0.625rem;
   border: 1px solid var(--line);
@@ -566,14 +572,14 @@ html {
   .project-image:hover svg { background: var(--accent); color: var(--on-accent); }
 }
 
-@media (width < 1100px) {
+@container shell (width < 62.75rem) {
   .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (960px <= width < 1120px) {
   .project-actions .button { padding-inline: .625rem; gap: .375rem; }
 }
-@media (width < 960px) {
+@container shell (width < 57rem) {
   .project-card { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
   .project-media, .project-content { display: contents; }
   .project-summary { order: 1; }
@@ -582,22 +588,23 @@ html {
   .project-details { order: 5; margin-top: 0; }
   .project-note { order: 4; margin-top: 0; }
 }
-@media (width < 680px) {
+@container shell (width < 39.5rem) {
   .skills-grid, .about-highlights { grid-template-columns: minmax(0, 1fr); }
   .about-highlight { grid-template-columns: auto minmax(0, 1fr); }
   .project-actions .button { width: 100%; }
 }
-@media (max-width: 1023px) {
+@container shell (width < 58rem) {
+  .portfolio-hero { grid-template-columns: minmax(0, 1fr); min-height: auto; }
+}
+@media (width < 1024px) {
   .page-shell { width: calc(100% - 3rem); }
   .portfolio-hero { grid-template-columns: minmax(0, 1fr); min-height: auto; }
-  .hero-copy { max-width: 42rem; }
-  .hero-art { width: min(100%, 34rem); }
   .hero-art::before {
     inset: -30px -22px -36px;
     --grid-side-node-inset: 10px;
   }
 }
-@media (width < 900px) {
+@container shell (width < 53.25rem) {
   .site-header { grid-template-columns: minmax(0, 1fr) auto auto; }
   .nav-toggle { display: grid; }
   .nav-panel {
@@ -606,20 +613,34 @@ html {
     flex-direction: column;
     padding: 0.625rem;
     border-radius: 20px;
-    max-height: calc(100dvh - 8rem);
+    max-height: calc(100dvh - 100% - 1rem);
     overflow-y: auto;
   }
   .nav-panel[data-open="false"] { display: none; }
-  .nav-panel a { flex-shrink: 0; min-height: 48px; border-radius: 12px; }
+  .nav-panel a {
+    white-space: normal;
+    flex-shrink: 0;
+    min-height: 48px;
+    border-radius: 12px;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+}
+/* Leave room for enlarged labels on narrow phones. */
+@container shell (width < 12rem) {
+  .nav-panel { gap: 4px; padding: 6px; }
+  .nav-panel a { padding-inline: 4px; }
 }
 @media (max-width: 639px) {
-  .contacts-grid { grid-template-columns: minmax(0, 1fr); }
   html {
     --header-padding-block: 1.25rem;
     --header-logo-size: 48px;
     --header-anchor-gap: 19px;
   }
-  .page-shell { width: calc(100% - 2rem); }
+  .page-shell { width: calc(100% - 32px); }
+}
+@container page (width < 40rem) {
+  .contacts-grid { grid-template-columns: minmax(0, 1fr); }
   .site-header { gap: 0.5rem; }
   .site-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .site-footer .identity { grid-column: 1 / -1; }
@@ -638,4 +659,67 @@ html {
 @media (max-width: 375px) {
   .site-header .identity { gap: 0.625rem; }
   .site-header .identity-name { font-size: 1rem; }
+}
+@media (height <= 440px) and (width >= 640px) {
+  @container shell (width < 27rem) {
+    .site-header { padding-block: 8px; }
+  }
+}
+@container shell (width < 18rem) {
+  .site-header { grid-template-columns: 1fr auto; padding-block: 8px; }
+  .site-header .identity { grid-column: 1 / -1; }
+  .hero-art, .about-highlight, .site-footer { grid-template-columns: minmax(0, 1fr); }
+  .skill-card-heading, .contact-card-heading { flex-wrap: wrap; }
+  .site-footer { justify-items: start; }
+}
+
+/* Optional Russian word breaks are reserved for tight text layouts. */
+main :is(h1, h2, h3, .case-steps strong) { hyphens: none; }
+@container shell (width < 18rem) {
+  main { hyphens: auto; }
+  main :is(h1, h2, h3, .case-steps strong) { hyphens: manual; }
+  .contact-address, .project-stack, .skill-tags, .button, .contact-copy-button { hyphens: none; }
+  .project-card, .skill-card, .contact-card, .about-card,
+  .case .glass-card:not(.case-cover) { padding-inline: 16px; }
+  .button, .contact-copy-button { padding-inline: 12px; }
+  .case .case-steps li { padding-left: 2rem; }
+}
+
+/* Keep the five destinations in reading order on short screens. */
+@media (height <= 440px) and (width >= 520px) {
+  @container shell (width < 53.25rem) {
+    .site-header { grid-template-columns: minmax(0, 1fr) auto auto; padding-block: 8px; }
+    .site-header .identity { grid-column: auto; }
+    .nav-panel[data-open="true"] {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      padding: 8px;
+      inset-block-start: calc(100% + 6px);
+      max-height: calc(100dvh - 100% - 12px);
+    }
+    .nav-panel a { justify-content: center; padding-inline: 5px; }
+    .nav-panel a:last-child { grid-column: 1 / -1; }
+    .nav-panel a:focus-visible { outline-offset: -3px; }
+  }
+}
+@media (height <= 350px) and (width >= 520px) {
+  @container shell (width < 53.25rem) {
+    .nav-panel a { font-size: 1.5rem; line-height: 1.15; }
+  }
+}
+
+/* Local covers move away from the edges when more links can be scrolled to. */
+@media (height < 310px), (width < 520px) and (height < 520px) {
+  @container shell (width < 53.25rem) {
+    .nav-panel {
+      background:
+        linear-gradient(var(--surface) 30%, transparent) top / 100% 32px local,
+        linear-gradient(transparent, var(--surface) 70%) bottom / 100% 32px local,
+        linear-gradient(var(--line-strong), transparent) top / 100% 12px scroll,
+        linear-gradient(transparent, var(--line-strong)) bottom / 100% 12px scroll,
+        var(--surface);
+      background-repeat: no-repeat;
+    }
+  }
 }

@@ -29,12 +29,13 @@ export function SiteLayout({ children, isCase = false }: { children: ReactNode; 
       <a className="skip-link" href="#main">Перейти к содержимому</a>
       <div className="page-shell">
         <header className="site-header">
-          <a href={isCase ? "/#home" : "#main"} className="identity intro-enter intro-brand" aria-label="Ткаченко Пётр — к началу страницы">
+          <a href={isCase ? "/#home" : "#main"} className="identity intro-enter intro-brand">
             <BrandMark />
             <span className="identity-copy">
               <span className="identity-name">Ткаченко Пётр</span>
               <span className="identity-role">Веб-разработчик</span>
             </span>
+            <span className="sr-only">{isCase ? 'На главную' : 'К началу страницы'}</span>
           </a>
           <SiteNavigation isCase={isCase} />
           <div className="header-actions">

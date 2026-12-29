@@ -65,10 +65,10 @@ export default function App() {
       <section id="home" className="portfolio-hero" aria-labelledby="page-title" tabIndex={-1}>
         <div className="hero-copy">
           <h1 id="page-title">
-            <span className="hero-title-part intro-enter intro-title">Создаю современные</span>{' '}
+            <span className="hero-title-part intro-enter intro-title">Создаю совре&shy;менные</span>{' '}
             <span className="hero-title-part intro-enter intro-title-accent">
               <span className="hero-title-pair">сайты и</span>{' '}
-              <span className="hero-title-word hero-title-accent">веб-приложения</span>
+              <span className="hero-title-word hero-title-accent">веб-при&shy;ложения</span>
             </span>
           </h1>
           <p className="hero-description text-body text-muted intro-enter intro-description">
@@ -90,7 +90,7 @@ export default function App() {
       </section>
       <section id="projects" className="projects-section" aria-labelledby="projects-title" tabIndex={-1}>
         <header className="projects-heading" data-scroll-reveal>
-          <h2 id="projects-title">Избранные проекты</h2>
+          <h2 id="projects-title">Избран&shy;ные проекты</h2>
           <p className="text-body text-muted">Реальные примеры разработки и решения практических задач</p>
         </header>
         <div className="projects-list">

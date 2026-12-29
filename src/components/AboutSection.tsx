@@ -1,6 +1,6 @@
 const highlights = [
   {
-    title: 'Проектирование',
+    title: 'Проекти\u00adрование',
     description: 'Изучаю задачу, формирую требования и продумываю пользовательские сценарии.',
     icon: 'M8 3h8v5H8zM3 16h6v5H3zm12 0h6v5h-6zM12 8v4m-6 4v-4h12v4',
   },
@@ -26,7 +26,7 @@ export function AboutSection() {
     <section id="about" className="about-section" aria-labelledby="about-title" tabIndex={-1}>
       <header className="about-heading" data-scroll-reveal>
         <p className="about-eyebrow text-caption text-muted">Обо мне</p>
-        <h2 id="about-title">Разработка с вниманием к деталям</h2>
+        <h2 id="about-title">Разра&shy;ботка с внима&shy;нием к деталям</h2>
       </header>
       <div className="about-grid">
         <div className="about-card about-bio text-body text-muted" data-scroll-reveal>

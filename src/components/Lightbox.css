@@ -10,13 +10,13 @@ html:has(.lightbox[open]) { overflow: hidden; }
   border: 1px solid var(--line); border-radius: 20px; overscroll-behavior: contain;
 }
 .lightbox::backdrop { background: rgb(3 5 13 / 83%); }
-.viewer-panel { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 10px; gap: 10px; }
+.viewer-panel { height: 100%; display: grid; grid-template-rows: auto minmax(min(6rem, 30dvh), 1fr) auto; padding: 10px; gap: 10px; }
 .viewer-tools, .viewer-caption { display: flex; align-items: center; gap: 8px; }
 .lightbox button {
-  min-width: 44px; height: 44px; padding-inline: 8px; border: 1px solid var(--line-strong);
+  min-width: 44px; min-height: 44px; padding-inline: 8px; border: 1px solid var(--line-strong);
   border-radius: 13px; font-size: 24px; background: var(--glass-highlight);
 }
-.viewer-tools button:nth-child(2) { font-size: 14px; font-weight: 700; }
+.viewer-tools button:nth-child(2) { font-size: .875rem; font-weight: 700; }
 .lightbox .viewer-close { margin-left: auto; background: var(--accent); color: var(--on-accent); }
 .lightbox button:disabled { opacity: 0.45; cursor: default; }
 .lightbox button:enabled:hover { border-color: var(--violet); }
@@ -26,6 +26,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 }
 .viewer-stage[data-zoomed="true"] { cursor: grab; touch-action: auto; }
 .viewer-stage[data-zoomed="true"]:active { cursor: grabbing; }
+.viewer-stage:focus-visible { outline-offset: -3px; }
 .viewer-stage img { margin: auto; flex: none; max-width: none; user-select: none; }
 .viewer-caption p { flex: 1; text-align: center; font-size: 0.875rem; }
 .viewer-caption strong { display: block; color: var(--muted); }

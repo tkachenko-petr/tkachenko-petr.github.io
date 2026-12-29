@@ -88,6 +88,8 @@ function Lightbox({ images, index, onClose }: Gallery & { onClose: () => void })
             next.focus()
           }
         }
+        // Leave arrow keys to the native scroll area, even at its edges.
+        if (zoom > 1 && event.target === stage.current) return
         if (multiple && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
           event.preventDefault()
           move(event.key === 'ArrowLeft' ? -1 : 1)
@@ -96,7 +98,7 @@ function Lightbox({ images, index, onClose }: Gallery & { onClose: () => void })
       <div className="viewer-panel">
         <div className="viewer-tools">
           <button aria-label="Уменьшить" disabled={zoom === 1} onClick={() => setZoom(zoom - 1)}>−</button>
-          <button aria-label="Сбросить масштаб" onClick={() => setZoom(1)}>{zoom * 100}%</button>
+          <button aria-label={`${zoom * 100}% — сбросить масштаб`} onClick={() => setZoom(1)}>{zoom * 100}%</button>
           <button aria-label="Увеличить" disabled={zoom === 6} onClick={() => setZoom(zoom + 1)}>+</button>
           <button className="viewer-close" aria-label="Закрыть" onClick={onClose}>×</button>
         </div>

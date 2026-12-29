@@ -49,15 +49,16 @@
 .case-phone .project-image { padding: 6px; border-radius: 24px; border-color: var(--line-strong); box-shadow: var(--card-shadow); }
 .case-phone img { border-radius: 18px; }
 .calculation { margin-block: 1.5rem; padding: 1.25rem; }
-.calculation p { display: flex; gap: .75rem; justify-content: space-between; font-size: .9375rem; margin-top: .75rem; }
-.calculation b { white-space: nowrap; color: var(--ink); }
+.calculation p { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; font-size: .9375rem; margin-top: .75rem; }
+.calculation b { margin-left: auto; color: var(--ink); }
 .calculation p:last-child { padding-top: .7rem; border-top: 1px solid var(--line); }
-.calculation p:last-child b { color: var(--violet); }
+[data-theme="light"] .case { --small-accent: #6951b5; }
+.calculation p:last-child b { color: var(--small-accent, var(--violet)); }
 .case-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 .case-form .project-preview { grid-area: 1 / 1; }
 .case-steps { counter-reset: step; margin-bottom: 1.5rem; }
 .case-steps li { counter-increment: step; padding-left: 3rem; position: relative; margin-bottom: 1rem; }
-.case-steps li::before { content: counter(step,decimal-leading-zero); position: absolute; left: 0; color: var(--violet); font-weight: 750; }
+.case-steps li::before { content: counter(step,decimal-leading-zero); position: absolute; left: 0; color: var(--small-accent, var(--violet)); font-weight: 750; }
 .case-steps strong { display: block; color: var(--ink); }
 .case-columns { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
 .case-columns p + p { margin: 0; }
@@ -86,13 +87,13 @@
 .case-stats strong { display: block; font-size: clamp(2rem,3vw,2.7rem); letter-spacing: -.045em; margin-bottom: .5rem; }
 .case-cta { text-align: center; padding: clamp(2rem,6vw,5rem) 1rem; }
 .case-cta .button { display: flex; width: fit-content; margin: 1.75rem auto .5rem; padding-inline: 1.6rem; font-size: 1rem; }
-@media (width < 960px) {
+@container shell (width < 57rem) {
   .case-hero { grid-template-columns: 1fr; }
   .case-hero .project-note { margin-top: .875rem; }
   .case-hero .text-body { max-width: 60ch; }
   .case .glass-card:not(.case-cover,.case-cta) { padding: 1.1rem; }
 }
-@media (width < 760px) {
+@container shell (width < 44.5rem) {
   .case-pair, .case-columns, .case-stats, .case-work { grid-template-columns: minmax(0,1fr); }
   .case-form .project-preview { grid-area: auto; }
   .case { padding-top: 1rem; }

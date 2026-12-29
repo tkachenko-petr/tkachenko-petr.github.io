@@ -15,6 +15,20 @@ export function SiteNavigation({ isCase }: { isCase: boolean }) {
   const navRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
+    const header = navRef.current?.closest('header')
+    if (!header) return
+    const root = document.documentElement
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty('--header-height', header.offsetHeight + 'px')
+    })
+    observer.observe(header)
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty('--header-height')
+    }
+  }, [])
+
+  useEffect(() => {
     if (isCase) return
     const header = navRef.current?.closest('header')
     const targets = sections
@@ -73,17 +87,49 @@ export function SiteNavigation({ isCase }: { isCase: boolean }) {
     }
   }, [isCase])
 
+  useEffect(() => {
+    if (!isOpen) return
+    const button = buttonRef.current!
+    const observer = new ResizeObserver(() => {
+      if (!button.getClientRects().length) setIsOpen(false)
+    })
+    // WebKit can blur the toggle before a click inside the panel.
+    function closeOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !button.parentElement?.contains(event.target)) {
+        setIsOpen(false)
+      }
+    }
+    observer.observe(button)
+    document.addEventListener('pointerdown', closeOutside)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('pointerdown', closeOutside)
+    }
+  }, [isOpen])
+
   return (
     <div
       className="site-navigation"
       onBlur={event => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false)
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setIsOpen(false)
       }}
       onKeyDown={event => {
-        if (event.key !== 'Escape' || !isOpen) return
+        if (!isOpen) return
+        if (event.key === 'Escape') {
+          event.preventDefault()
+          setIsOpen(false)
+          buttonRef.current?.focus()
+          return
+        }
+
+        // Some browser settings skip links in the native Tab sequence.
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+        const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>('nav a'))
+        const index = links.findIndex(link => link === event.target)
+        const next = event.key === 'ArrowDown' ? index + 1 : index < 0 ? links.length - 1 : index - 1
         event.preventDefault()
-        setIsOpen(false)
-        buttonRef.current?.focus()
+        links[next]?.focus()
       }}
     >
       <button
@@ -93,13 +139,20 @@ export function SiteNavigation({ isCase }: { isCase: boolean }) {
         aria-label={isOpen ? 'Закрыть меню' : 'Открыть меню'}
         aria-expanded={isOpen}
         aria-controls="site-navigation"
-        onClick={() => setIsOpen(open => !open)}
+        onClick={event => {
+          // WebKit can leave focus on body after a pointer click.
+          event.currentTarget.focus({ preventScroll: true })
+          setIsOpen(open => !open)
+        }}
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
           <path d={isOpen ? 'm6 6 12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} />
         </svg>
       </button>
-      <nav ref={navRef} id="site-navigation" className="nav-panel" aria-label="Основная навигация" data-open={isOpen}>
+      <nav ref={navRef} id="site-navigation" className="nav-panel" aria-label="Основная навигация" data-open={isOpen}
+        onFocus={event => {
+          if (isOpen) event.target.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+        }}>
         {sections.map(({ id, label }) => (
           <a key={id} href={`${isCase ? '/' : ''}#${id}`} aria-current={activeId === id ? 'location' : undefined} onClick={() => setIsOpen(false)}>
             {label}

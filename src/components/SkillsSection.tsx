@@ -20,7 +20,7 @@ const skillGroups: readonly SkillGroup[] = [
   },
   {
     id: 'infrastructure',
-    title: 'Инфраструктура и публикация',
+    title: 'Инфра\u00adструктура и публикация',
     icon: 'M3 4h18v6H3zM3 14h18v6H3zM6 7h1m-1 10h1',
     skills: ['Docker', 'Docker Compose', 'Ubuntu', 'VPS', 'Nginx', 'SSH', 'DNS', 'HTTPS'],
   },
@@ -38,7 +38,7 @@ const skillGroups: readonly SkillGroup[] = [
   },
   {
     id: 'planning',
-    title: 'Проектирование',
+    title: 'Проекти\u00adрование',
     icon: 'M8 3h8v5H8zM3 16h6v5H3zm12 0h6v5h-6zM12 8v4m-6 4v-4h12v4',
     skills: ['Бриф', 'Техническое задание', 'UX-сценарии', 'Архитектура', 'Критерии приёмки'],
   },
@@ -48,7 +48,7 @@ export function SkillsSection() {
   return (
     <section id="skills" className="skills-section" aria-labelledby="skills-title" tabIndex={-1}>
       <header className="skills-heading" data-scroll-reveal>
-        <h2 id="skills-title">Мой инструментарий</h2>
+        <h2 id="skills-title">Мой инстру&shy;ментарий</h2>
         <p className="text-body text-muted">Технологии и инструменты, которые использую в практических проектах</p>
       </header>
       <div className="skills-grid">
