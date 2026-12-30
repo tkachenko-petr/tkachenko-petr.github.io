@@ -186,6 +186,19 @@ details:not([open]) .nav-toggle path:last-child { display: none; }
   .study-orb.orb-active { animation-play-state: running; }
 }
 /* Keyboard focus must be visible immediately, even during an entrance. */
+/* Fragment navigation can match :focus-visible even after a cross-page click. */
+main > section[tabindex="-1"]:focus-visible { outline: none; }
+main > section[tabindex="-1"]:focus-visible :is(h1, h2) { position: relative; }
+main > section[tabindex="-1"]:focus-visible :is(h1, h2)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -0.65rem;
+  top: 0.1em;
+  height: 0.85em;
+  border-inline-start: 3px solid var(--violet);
+  border-radius: 2px;
+}
+
 .intro-enter:focus-within, .reveal-enter:focus-within { animation: none; }
 .reveal-pending:focus-within { opacity: 1; translate: none; }
 @media print {

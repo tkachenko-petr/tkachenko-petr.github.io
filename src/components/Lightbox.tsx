@@ -7,12 +7,12 @@ type Shot = Project['screenshot']
 type Gallery = { images: readonly Shot[]; index: number }
 const Viewer = createContext<(gallery: Gallery) => void>(() => {})
 
-export function ImagePreview({ images, index = 0, eager = false }: { images: readonly Shot[]; index?: number; eager?: boolean }) {
+export function ImagePreview({ images, index = 0, eager = false, reveal }: { images: readonly Shot[]; index?: number; eager?: boolean; reveal?: boolean }) {
   const enabled = useHydrated()
   const open = useContext(Viewer)
   const image = images[index]
   return (
-    <figure className="project-preview">
+    <figure className="project-preview" data-scroll-reveal={reveal}>
       <button disabled={!enabled} className="project-image" type="button" aria-label={`Увеличить: ${image.alt}`} aria-haspopup="dialog"
         onClick={event => {
           event.currentTarget.focus({ preventScroll: true })

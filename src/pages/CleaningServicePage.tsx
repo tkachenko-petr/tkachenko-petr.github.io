@@ -112,7 +112,7 @@ export default function CleaningServicePage() {
               </div>
               <p>Для нестандартных окон цену уточняет менеджер. Выбранные услуги и известная сумма переходят в заявку.</p>
             </div>
-            <ImagePreview images={images} index={2} />
+            <ImagePreview images={images} index={2} reveal />
           </section>
           <section className="case-pair case-form">
             <div data-scroll-reveal>
@@ -124,24 +124,24 @@ export default function CleaningServicePage() {
               </ol>
               <p>Форма проверяет имя и телефон, подсказывает, что исправить, и защищает от повторного нажатия. В публичной версии отправка только имитируется.</p>
             </div>
-            <ImagePreview images={images} index={3} />
+            <ImagePreview images={images} index={3} reveal />
           </section>
         </div>
 
         <section id="crm">
-          <h2>Закрытая CRM</h2>
+          <h2 data-scroll-reveal>Закрытая CRM</h2>
           <div className="case-columns">
-            <p>После авторизации менеджер видит сводку и список заявок. Поиск и фильтры помогают найти заказ, взять его в работу и изменить статус.</p>
-            <p>Карточка сохраняет параметры уборки и историю изменений. Права зависят от роли сотрудника. Управление сотрудниками доступно только с соответствующими правами.</p>
-            <ImagePreview images={images} index={4} />
-            <ImagePreview images={images} index={5} />
+            <p data-scroll-reveal>После авторизации менеджер видит сводку и список заявок. Поиск и фильтры помогают найти заказ, взять его в работу и изменить статус.</p>
+            <p data-scroll-reveal>Карточка сохраняет параметры уборки и историю изменений. Права зависят от роли сотрудника. Управление сотрудниками доступно только с соответствующими правами.</p>
+            <ImagePreview images={images} index={4} reveal />
+            <ImagePreview images={images} index={5} reveal />
           </div>
-          <p className="project-note">На снимках учебные данные. В CRM показан отдельный заказ без чистки духовки. Рабочая CRM и её исходный код публично не предоставляются.</p>
+          <p data-scroll-reveal className="project-note">На снимках учебные данные. В CRM показан отдельный заказ без чистки духовки. Рабочая CRM и её исходный код публично не предоставляются.</p>
         </section>
 
         <div id="engineering">
           <section>
-            <h2>Как устроена сервер&shy;ная часть</h2>
+            <h2 data-scroll-reveal>Как устроена сервер&shy;ная часть</h2>
             <figure className="glass-card case-flow">
               <figcaption>Полная закрытая версия · Публичное демо работает отдельно</figcaption>
               <div className="flow-map">
@@ -153,11 +153,11 @@ export default function CleaningServicePage() {
                 <div className="flow-crm"><span aria-hidden="true">↕</span><strong>CRM</strong><small>Кабинет менеджера</small></div>
               </div>
             </figure>
-            <p>Сайт и CRM обращаются к API. Сервер повторно проверяет данные и пересчитывает цену. При повторной отправке одной заявки он не создаёт дубликат. Доступ к данным в PostgreSQL зависит от прав сотрудника. Для очереди уведомлений используются демонстрационные адаптеры без внешней отправки.</p>
+            <p data-scroll-reveal>Сайт и CRM обращаются к API. Сервер повторно проверяет данные и пересчитывает цену. При повторной отправке одной заявки он не создаёт дубликат. Доступ к данным в PostgreSQL зависит от прав сотрудника. Для очереди уведомлений используются демонстрационные адаптеры без внешней отправки.</p>
           </section>
           <section>
-            <h2>Реали&shy;зация проекта</h2>
-            <p>Самостоятельно выполнил полный цикл создания веб-приложения — от идеи и проектирования до разработки, тестирования и публикации. Использовал ChatGPT и Codex для ускорения разработки.</p>
+            <h2 data-scroll-reveal>Реали&shy;зация проекта</h2>
+            <p data-scroll-reveal>Самостоятельно выполнил полный цикл создания веб-приложения — от идеи и проектирования до разработки, тестирования и публикации. Использовал ChatGPT и Codex для ускорения разработки.</p>
             <ol className="case-work" role="list">
               <li className="glass-card">
                 <h3>Проекти&shy;рование</h3>
@@ -174,22 +174,22 @@ export default function CleaningServicePage() {
             </ol>
           </section>
           <section className="case-infra">
-            <h2>Инфра&shy;структура и развёр&shy;тывание</h2>
-            <p>Настроил сервер на Ubuntu, запустил приложение в Docker, настроил Nginx, DNS и HTTPS с сертификатом Let's Encrypt. Проверил процесс обновления приложения через GitHub.</p>
-            <p>После завершения учебной приёмки временный сервер был удалён. Публичная демоверсия размещена на GitHub Pages.</p>
-            <ul className="project-stack" role="list" aria-label="Инфраструктура">
+            <h2 data-scroll-reveal>Инфра&shy;структура и развёр&shy;тывание</h2>
+            <p data-scroll-reveal>Настроил сервер на Ubuntu, запустил приложение в Docker, настроил Nginx, DNS и HTTPS с сертификатом Let's Encrypt. Проверил процесс обновления приложения через GitHub.</p>
+            <p data-scroll-reveal>После завершения учебной приёмки временный сервер был удалён. Публичная демоверсия размещена на GitHub Pages.</p>
+            <ul data-scroll-reveal className="project-stack" role="list" aria-label="Инфраструктура">
               {['VPS', 'Ubuntu', 'Docker', 'Nginx', 'DNS', 'HTTPS', 'GitHub Pages'].map(tag => <li key={tag}>{tag}</li>)}
             </ul>
           </section>
           <section>
-            <h2>Результат</h2>
-            <p>Интерфейс можно попробовать онлайн, а полная версия с API, базой данных и CRM доступна мне для локальной работы.</p>
+            <h2 data-scroll-reveal>Результат</h2>
+            <p data-scroll-reveal>Интерфейс можно попробовать онлайн, а полная версия с API, базой данных и CRM доступна мне для локальной работы.</p>
             <div className="case-stats">
               <div className="glass-card"><strong>3</strong>Сценария оформления заявки</div>
               <div className="glass-card"><strong>1&nbsp;262</strong>Автоматические проверки пройдены</div>
               <div className="glass-card"><strong>29</strong>Миграций PostgreSQL проверено</div>
             </div>
-            <p>При комплексной приёмке полной версии проекта успешно проверены пользовательский интерфейс, серверная логика, база данных и основные сценарии работы. Проверка миграций PostgreSQL выполнена в ходе учебного развёртывания серверной части.</p>
+            <p data-scroll-reveal>При комплексной приёмке полной версии проекта успешно проверены пользовательский интерфейс, серверная логика, база данных и основные сценарии работы. Проверка миграций PostgreSQL выполнена в ходе учебного развёртывания серверной части.</p>
           </section>
         </div>
         <section className="glass-card case-cta">
