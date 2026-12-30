@@ -1,32 +1,65 @@
-# React + TypeScript + Vite
+# Ткаченко Пётр — веб-разработчик
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[Открыть портфолио](https://tkachenko-petr.github.io/) · [Обсудить проект в Telegram](https://t.me/TPLines) · [Написать на почту](mailto:TPLines@ya.ru)
 
-Currently, two official plugins are available:
+Создаю адаптивные сайты и веб-приложения на React и TypeScript. В портфолио показываю, как проектирую интерфейсы, реализую бизнес-логику и связываю сайт с сервером и базой данных.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[![Главная страница портфолио Ткаченко Петра в тёмной теме с примерами элементов интерфейса](screenshots/portfolio-home.webp)](https://tkachenko-petr.github.io/)
 
-## React Compiler
+## Избранные проекты
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Чисто и Ясно
 
-## Expanding the Oxlint configuration
+Демонстрационный проект по сценарию работы клининговой компании. Посетитель рассчитывает стоимость уборки и выбирает один из трёх способов оформления заявки. В полной версии менеджер видит параметры заказа в CRM и может взять заявку в работу.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+**Попробуйте калькулятор.** Выберите поддерживающую уборку для квартиры площадью 40 м² и добавьте чистку духовки. Итоговая стоимость составит 5 200 ₽. Перейдите к форме, чтобы увидеть, как в неё переносятся выбранные услуги и сумма.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Публичная демоверсия имитирует отправку заявки в браузере. Используйте только вымышленные данные. Реальные заказы не принимаются. Серверная часть и CRM закрыты, их работу я показываю в описании проекта.
+
+[Открыть демо](https://tkachenko-petr.github.io/cleaning-service-demo/) · [Исходный код демоверсии и обзор CRM](https://github.com/tkachenko-petr/cleaning-service-demo#readme) · [Подробнее о проекте](https://tkachenko-petr.github.io/projects/cleaning-service/)
+
+### Мои расходы
+
+Веб-приложение для учёта личных расходов. Можно добавлять и редактировать записи, фильтровать траты, сравнивать категории в отчётах и выгружать данные в CSV. Для резервного копирования и восстановления записей предусмотрен JSON.
+
+**Попробуйте отчёты.** Откройте деморежим с вымышленными расходами, измените сумму одной записи и посмотрите, как изменится итог по категории.
+
+В деморежиме изменения исчезают после обновления страницы. В обычном режиме записи сохраняются в текущем браузере.
+
+[Открыть деморежим](https://tkachenko-petr.github.io/moi-raskhody-demo/?demo=1) · [Открыть обычный режим](https://tkachenko-petr.github.io/moi-raskhody-demo/) · [Публичная сборка](https://github.com/tkachenko-petr/moi-raskhody-demo)
+
+## Как устроено портфолио
+
+Сайт разработан на React и TypeScript. Для сборки использую Vite, для оформления — CSS и Tailwind CSS.
+
+- **Статическая генерация (SSG).** Во время сборки React формирует HTML главной страницы и страницы проекта. Текст, изображения и навигация доступны даже при сбое загрузки JavaScript.
+- **Интерактивность.** После загрузки React подключает к готовой разметке переключение темы, просмотр увеличенных снимков и копирование контактов.
+- **Доступность.** Мобильное меню открывается без JavaScript. Интерфейс поддерживает клавиатурную навигацию и учитывает системную настройку уменьшения движения.
+- **Поиск и публикация ссылок.** У страниц отдельные заголовки, описания и обложки Open Graph. В HTML встроены структурированные данные JSON-LD.
+
+## Локальный запуск портфолио
+
+Понадобятся Git, Node.js и npm.
+
+```bash
+git clone https://github.com/tkachenko-petr/tkachenko-petr.github.io.git
+cd tkachenko-petr.github.io
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Откройте адрес, который Vite выведет в терминале.
+
+| Команда | Назначение |
+| --- | --- |
+| `npm run lint` | Проверить код с помощью Oxlint |
+| `npm run build` | Проверить типы и собрать сайт в каталоге `dist/` |
+| `npm run preview` | Открыть локальный предпросмотр готовой сборки |
+
+Для проверки статической генерации выполните `npm run build`, затем `npm run preview`. Откройте маршруты `/` и `/projects/cleaning-service/` по адресу предпросмотра с отключённым JavaScript.
+
+## Обсудим ваш проект
+
+Напишите, какую задачу должен решать сайт и что посетитель должен суметь сделать на нём. Если уже есть макет или примеры, приложите их к сообщению.
+
+[Telegram — @TPLines](https://t.me/TPLines) · [TPLines@ya.ru](mailto:TPLines@ya.ru)

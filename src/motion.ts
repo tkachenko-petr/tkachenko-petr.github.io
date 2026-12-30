@@ -65,7 +65,18 @@ export function setupPageMotion(root: HTMLElement) {
     }
 
     try {
-      const pending = cards.filter((card) => !card.dataset.revealed)
+      // Keep visible content in place on delayed hydration and scroll restoration.
+      const pending = cards.filter(card => {
+        if (card.dataset.revealed) return false
+        const rect = card.getBoundingClientRect()
+        // A sliver of the first case section can peek below the hero.
+        // Defer only while both the visible fraction and viewport coverage are small.
+        if (window.scrollY === 0 && card.matches('.case-design > [data-scroll-reveal]')) {
+          const visible = window.innerHeight - rect.top
+          return visible <= Math.min(rect.height / 4, window.innerHeight * 0.15)
+        }
+        return rect.bottom <= 0 || rect.top >= window.innerHeight
+      })
       const awaitingInitialEntry = new Set(pending)
 
       observer = new IntersectionObserver((entries) => {
