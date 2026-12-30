@@ -12,11 +12,11 @@ import './case.css'
 
 const images = [
   project.screenshot,
-  { src: mobile, width: 390, height: 868, caption: 'Главная на смартфоне', alt: 'Мобильное меню и кнопки расчёта и заявки под заголовком' },
+  { src: mobile, width: 390, height: 949, caption: 'Главная на смартфоне', alt: 'Мобильное меню и кнопки расчёта и заявки под заголовком' },
   { src: calculator, width: 1440, height: 1040, caption: 'Калькулятор с расшифровкой цены', alt: 'Расчёт уборки 40 м² с дополнительной чисткой духовки' },
-  { src: form, width: 1440, height: 1540, caption: 'Заявка с готовым расчётом', alt: 'Параметры уборки, итоговая стоимость и поля для связи в учебной форме' },
+  { src: form, width: 1440, height: 1540, caption: 'Заявка с готовым расчётом', alt: 'Тестовая форма заявки с параметрами уборки, итоговой стоимостью 5 200 ₽ и полями для связи' },
   { src: crm, width: 1440, height: 960, caption: 'Кабинет менеджера · Обзор заявок', alt: 'Сводка CRM по статусам заявок и состоянию уведомлений' },
-  { src: request, width: 1440, height: 960, caption: 'Карточка учебной заявки', alt: 'Назначение менеджера, параметры уборки, стоимость и история заявки' },
+  { src: request, width: 1440, height: 1081, caption: 'Карточка тестовой заявки', alt: 'Тестовый заказ на 4 400 ₽ в CRM, назначение менеджера и история заявки' },
 ]
 
 function ReadingProgress() {
@@ -91,7 +91,7 @@ export default function CleaningServicePage() {
         <section className="case-pair case-design">
           <div data-scroll-reveal>
             <h2>Задача и решение</h2>
-            <p>По учебному брифу посетителю нужно выбрать услугу и узнать примерную цену до звонка. Сотруднику важно видеть, что именно заказали и кто отвечает за заявку.</p>
+            <p>По условиям проекта посетителю нужно выбрать услугу и узнать примерную цену до звонка. Сотруднику важно видеть, что именно заказали и кто отвечает за заявку.</p>
             <p>Я связал каталог с калькулятором и формой. В полной версии параметры уборки попадают в карточку менеджера, поэтому клиенту не приходится повторять детали заказа.</p>
             <h3>Интерфейс и адаптивность</h3>
             <p>В основе Fresh Clean — светлый фон, бирюзовые акценты и фотографии интерьеров. На смартфоне навигация сворачивается в меню, а кнопки расчёта и заявки остаются на первом экране. Галерея «До и после» помогает сравнить результат уборки.</p>
@@ -136,7 +136,7 @@ export default function CleaningServicePage() {
             <ImagePreview images={images} index={4} reveal />
             <ImagePreview images={images} index={5} reveal />
           </div>
-          <p data-scroll-reveal className="project-note">На снимках учебные данные. В CRM показан отдельный заказ без чистки духовки. Рабочая CRM и её исходный код публично не предоставляются.</p>
+          <p data-scroll-reveal className="project-note">На снимках вымышленные данные. В CRM показан отдельный тестовый заказ без чистки духовки. Рабочая CRM и её исходный код публично не предоставляются.</p>
         </section>
 
         <div id="engineering">
@@ -176,7 +176,7 @@ export default function CleaningServicePage() {
           <section className="case-infra">
             <h2 data-scroll-reveal>Инфра&shy;структура и развёр&shy;тывание</h2>
             <p data-scroll-reveal>Настроил сервер на Ubuntu, запустил приложение в Docker, настроил Nginx, DNS и HTTPS с сертификатом Let's Encrypt. Проверил процесс обновления приложения через GitHub.</p>
-            <p data-scroll-reveal>После завершения учебной приёмки временный сервер был удалён. Публичная демоверсия размещена на GitHub Pages.</p>
+            <p data-scroll-reveal>После завершения технической проверки временный сервер был удалён. Публичная демоверсия размещена на GitHub Pages.</p>
             <ul data-scroll-reveal className="project-stack" role="list" aria-label="Инфраструктура">
               {['VPS', 'Ubuntu', 'Docker', 'Nginx', 'DNS', 'HTTPS', 'GitHub Pages'].map(tag => <li key={tag}>{tag}</li>)}
             </ul>
@@ -189,7 +189,7 @@ export default function CleaningServicePage() {
               <div className="glass-card"><strong>1&nbsp;262</strong>Автоматические проверки пройдены</div>
               <div className="glass-card"><strong>29</strong>Миграций PostgreSQL проверено</div>
             </div>
-            <p data-scroll-reveal>При комплексной приёмке полной версии проекта успешно проверены пользовательский интерфейс, серверная логика, база данных и основные сценарии работы. Проверка миграций PostgreSQL выполнена в ходе учебного развёртывания серверной части.</p>
+            <p data-scroll-reveal>При комплексной приёмке полной версии проекта успешно проверены пользовательский интерфейс, серверная логика, база данных и основные сценарии работы. При тестовом развёртывании серверной части проверены миграции PostgreSQL.</p>
           </section>
         </div>
         <section className="glass-card case-cta">
